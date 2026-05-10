@@ -1,10 +1,13 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get_it/get_it.dart';
 import 'package:multi_dropdown/multi_dropdown.dart';
 import 'package:sentra_pay/common/app_colors.dart';
 import 'package:sentra_pay/common/app_typography.dart';
 import 'package:sentra_pay/common/common_widgets/app_spacing.dart';
+import 'package:sentra_pay/common/image_resources.dart';
 import 'package:sentra_pay/features/auth/presentation/widgets/network_scan_overlay.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:go_router/go_router.dart';
@@ -32,8 +35,6 @@ class NACTestCase {
     required this.description,
     required this.statusCode,
   });
-
-  
 }
 
 class AuthPage extends StatefulWidget {
@@ -227,7 +228,6 @@ class _AuthPage extends State<AuthPage> {
     );
   }
 
-
   Widget _buildLoginForm(BuildContext context) {
     return Center(
       child: SingleChildScrollView(
@@ -238,6 +238,28 @@ class _AuthPage extends State<AuthPage> {
             mainAxisAlignment: MainAxisAlignment.center,
             mainAxisSize: MainAxisSize.min,
             children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                spacing: 10,
+                children: [
+                  SizedBox(
+                    child: SvgPicture.asset(
+                      ImageResources.appLogo,
+                      colorFilter: ColorFilter.mode(
+                        AppColors.gray900,
+                        BlendMode.srcIn,
+                      ),
+                      height: 30,
+                    ),
+                  ),
+                  Text(
+                    'Sentra Pay',
+                    style: AppTypography.h3SemiBold.copyWith(
+                      color: AppColors.gray900,
+                    ),
+                  ),
+                ],
+              ),
               Text(
                 'Secure Login',
                 textAlign: TextAlign.left,
@@ -329,11 +351,39 @@ class _AuthPage extends State<AuthPage> {
                   );
                 },
               ),
+
+              const SizedBox(height: 10),
+
+              ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: 300),
+                child: Text.rich(
+                  maxLines: 2,
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: 'I agree to the ',
+                        style: AppTypography.bodyLMedium.copyWith(
+                          color: AppColors.gray500,
+                        ),
+                      ),
+                      TextSpan(
+                        text: 'Sentra Terms, \n & Privacy Policy.',
+                        style: AppTypography.bodyLSemiBold.copyWith(
+                          color: AppColors.gray900,
+                        ),
+                        recognizer: TapGestureRecognizer()
+                          ..onTap = () async {
+                            // TODO: Navigate to Terms & Privacy
+                          },
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             ],
           ),
         ),
       ),
     );
   }
-
 }

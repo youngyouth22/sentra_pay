@@ -10,4 +10,5 @@ class ImageResources {
   static const String avatarUser = "assets/images/fake_profile.png";
   static final String emptyState = "assets/images/empty_state.png";
   static final String shield = "assets/images/shield.png";
+  static final String appLogo = "assets/icons/sentra-logo.svg";
 }

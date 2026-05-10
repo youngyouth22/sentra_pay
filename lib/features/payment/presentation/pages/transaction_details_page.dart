@@ -76,182 +76,187 @@ class TransactionDetailsPage extends StatelessWidget {
               onPressed: () => Navigator.pop(context),
             ),
           ),
-          body: SingleChildScrollView(
-            padding: const EdgeInsets.all(24.0),
-            child: Center(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(maxWidth: 600),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Center(
-                      child: Column(
-                        children: [
-                          Text(
-                            '${formatAmount(transaction.amount)} ${transaction.currency}',
-                            style: AppTypography.h2Bold.copyWith(
-                              color: AppColors.gray900,
+          body: SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(24.0),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: 600),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Center(
+                        child: Column(
+                          children: [
+                            Text(
+                              '${formatAmount(transaction.amount)} ${transaction.currency}',
+                              style: AppTypography.h2Bold.copyWith(
+                                color: AppColors.gray900,
+                              ),
                             ),
-                          ),
-                          Text(
-                            'Fee: ${(transaction.amount * 0.01).toStringAsFixed(2)} ${transaction.currency}',
-                            style: AppTypography.bodyLMedium.copyWith(
-                              color: AppColors.gray500,
+                            Text(
+                              'Fee: ${(transaction.amount * 0.01).toStringAsFixed(2)} ${transaction.currency}',
+                              style: AppTypography.bodyLMedium.copyWith(
+                                color: AppColors.gray500,
+                              ),
                             ),
-                          ),
-                          const SizedBox(height: 8),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 12,
-                              vertical: 4,
-                            ),
-                            decoration: BoxDecoration(
-                              color: isApproved
-                                  ? AppColors.success50
-                                  : AppColors.error50,
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              spacing: 6,
-                              children: [
-                                Icon(
-                                  isApproved
-                                      ? Icons.check_circle_outline_rounded
-                                      : Icons.block_flipped,
-                                  color: isApproved
-                                      ? AppColors.success700
-                                      : AppColors.error700,
-                                ),
-                                Text(
-                                  transaction.status,
-                                  style: AppTypography.bodyMSemiBold.copyWith(
+                            const SizedBox(height: 8),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 4,
+                              ),
+                              decoration: BoxDecoration(
+                                color: isApproved
+                                    ? AppColors.success50
+                                    : AppColors.error50,
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                spacing: 6,
+                                children: [
+                                  Icon(
+                                    isApproved
+                                        ? Icons.check_circle_outline_rounded
+                                        : Icons.block_flipped,
                                     color: isApproved
                                         ? AppColors.success700
                                         : AppColors.error700,
                                   ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 40),
-                    Container(
-                      decoration: BoxDecoration(
-                        color: AppColors.gray150,
-                        borderRadius: BorderRadius.circular(15),
-                        border: Border.all(color: AppColors.gray150, width: 2),
-                      ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          _buildTransactionSection(
-                            receiver: receiver,
-                            sender: sender,
-                          ),
-                          if (transaction.riskLevel != null ||
-                              transaction.explanation != null) ...[
-                            Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 10,
-                                vertical: 10,
-                              ),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    children: [
-                                      _buildRiskBadge(
-                                        transaction.riskLevel ?? 'UNKNOWN',
-                                      ),
-                                      const Spacer(),
-                                      if (transaction.riskScore != null)
-                                        Text(
-                                          'Score: ${(transaction.riskScore!).toStringAsFixed(0)}',
-                                          style: AppTypography.bodyMSemiBold,
-                                        ),
-                                    ],
+                                  Text(
+                                    transaction.status,
+                                    style: AppTypography.bodyMSemiBold.copyWith(
+                                      color: isApproved
+                                          ? AppColors.success700
+                                          : AppColors.error700,
+                                    ),
                                   ),
-                                  if (transaction.decision != null)
-                                    Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                        vertical: 10,
-                                      ),
-                                      child: _buildDetailRow(
-                                        'Decision',
-                                        transaction.decision!,
-                                      ),
-                                    ),
-                                  if (transaction.explanation != null) ...[
-                                    Text(
-                                      'Reason for refusal / Analysis:',
-                                      style: AppTypography.bodyLSemiBold
-                                          .copyWith(color: AppColors.gray700),
-                                    ),
-                                    const SizedBox(height: 4),
-                                    Text(
-                                      transaction.explanation!,
-                                      style: AppTypography.bodyLRegular
-                                          .copyWith(color: AppColors.gray600),
-                                    ),
-                                  ],
-                                  if (transaction.recommendedAction !=
-                                      null) ...[
-                                    const SizedBox(height: 12),
-                                    Text(
-                                      'Recommended Action',
-                                      style: AppTypography.bodyLSemiBold
-                                          .copyWith(color: AppColors.gray700),
-                                    ),
-                                    const SizedBox(height: 4),
-                                    Text(
-                                      transaction.recommendedAction!,
-                                      style: AppTypography.bodyLRegular
-                                          .copyWith(color: AppColors.gray600),
-                                    ),
-                                    // _buildDetailRow(
-                                    //   'Recommended Action',
-                                    //   transaction.recommendedAction!,
-                                    // ),
-                                  ],
                                 ],
                               ),
                             ),
                           ],
-                        ],
+                        ),
                       ),
-                    ),
-
-                    const SizedBox(height: 40),
-                    BlocBuilder<TrustBloc, TrustState>(
-                      builder: (context, state) {
-                        final bool isReported = state is FraudReported;
-                        return RoundedButton(
-                          label: isReported
-                              ? 'Fraud Reported'
-                              : 'Report Fraud (Scam/Theft)',
-                          color: AppColors.error50,
-                          textColor: AppColors.error700,
-                          isLoading: state is TrustLoading,
-                          isDisabled: isReported,
-                          onTap: () {
-                            context.read<TrustBloc>().add(
-                              ReportFraudEvent(
-                                phoneNumber:
-                                    transaction.receiverPhone ?? 'Unknown',
-                                reason:
-                                    'User reported transaction as scam/fraud.',
-                                category: 'fraud',
+                      const SizedBox(height: 40),
+                      Container(
+                        decoration: BoxDecoration(
+                          color: AppColors.gray150,
+                          borderRadius: BorderRadius.circular(15),
+                          border: Border.all(
+                            color: AppColors.gray150,
+                            width: 2,
+                          ),
+                        ),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            _buildTransactionSection(
+                              receiver: receiver,
+                              sender: sender,
+                            ),
+                            if (transaction.riskLevel != null ||
+                                transaction.explanation != null) ...[
+                              Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 10,
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        _buildRiskBadge(
+                                          transaction.riskLevel ?? 'UNKNOWN',
+                                        ),
+                                        const Spacer(),
+                                        if (transaction.riskScore != null)
+                                          Text(
+                                            'Score: ${(transaction.riskScore!).toStringAsFixed(0)}',
+                                            style: AppTypography.bodyMSemiBold,
+                                          ),
+                                      ],
+                                    ),
+                                    if (transaction.decision != null)
+                                      Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                          vertical: 10,
+                                        ),
+                                        child: _buildDetailRow(
+                                          'Decision',
+                                          transaction.decision!,
+                                        ),
+                                      ),
+                                    if (transaction.explanation != null) ...[
+                                      Text(
+                                        'Reason for refusal / Analysis:',
+                                        style: AppTypography.bodyLSemiBold
+                                            .copyWith(color: AppColors.gray700),
+                                      ),
+                                      const SizedBox(height: 4),
+                                      Text(
+                                        transaction.explanation!,
+                                        style: AppTypography.bodyLRegular
+                                            .copyWith(color: AppColors.gray600),
+                                      ),
+                                    ],
+                                    if (transaction.recommendedAction !=
+                                        null) ...[
+                                      const SizedBox(height: 12),
+                                      Text(
+                                        'Recommended Action',
+                                        style: AppTypography.bodyLSemiBold
+                                            .copyWith(color: AppColors.gray700),
+                                      ),
+                                      const SizedBox(height: 4),
+                                      Text(
+                                        transaction.recommendedAction!,
+                                        style: AppTypography.bodyLRegular
+                                            .copyWith(color: AppColors.gray600),
+                                      ),
+                                      // _buildDetailRow(
+                                      //   'Recommended Action',
+                                      //   transaction.recommendedAction!,
+                                      // ),
+                                    ],
+                                  ],
+                                ),
                               ),
-                            );
-                          },
-                        );
-                      },
-                    ),
-                    const SizedBox(height: 24),
-                  ],
+                            ],
+                          ],
+                        ),
+                      ),
+
+                      const SizedBox(height: 40),
+                      BlocBuilder<TrustBloc, TrustState>(
+                        builder: (context, state) {
+                          final bool isReported = state is FraudReported;
+                          return RoundedButton(
+                            label: isReported
+                                ? 'Fraud Reported'
+                                : 'Report Fraud (Scam/Theft)',
+                            color: AppColors.error50,
+                            textColor: AppColors.error700,
+                            isLoading: state is TrustLoading,
+                            isDisabled: isReported,
+                            onTap: () {
+                              context.read<TrustBloc>().add(
+                                ReportFraudEvent(
+                                  phoneNumber:
+                                      transaction.receiverPhone ?? 'Unknown',
+                                  reason:
+                                      'User reported transaction as scam/fraud.',
+                                  category: 'fraud',
+                                ),
+                              );
+                            },
+                          );
+                        },
+                      ),
+                      const SizedBox(height: 24),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -301,7 +306,7 @@ class TransactionDetailsPage extends StatelessWidget {
     return Stack(
       clipBehavior: Clip.none,
       children: [
-        CircleAvatar(radius: 20),
+        CircleAvatar(radius: 20, backgroundImage: NetworkImage(urlImage)),
         Positioned(
           bottom: 0,
           right: -5,

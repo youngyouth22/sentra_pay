@@ -32,6 +32,13 @@ class _OnboardingPageState extends State<OnboardingPage> {
     );
   }
 
+  void _stepPreviousPage() async {
+    await pageController.previousPage(
+      duration: const Duration(milliseconds: 150),
+      curve: Curves.easeIn,
+    );
+  }
+
   @override
   void initState() {
     pageController.addListener(() {
@@ -51,23 +58,23 @@ class _OnboardingPageState extends State<OnboardingPage> {
   final List<OnbaordingModel> onboardingDatas = const [
     OnbaordingModel(
       image: ImageResources.onboarding1,
-      title: 'Enhance your photos instantly in one click',
+      title: 'Secure payments, instantly',
       subTitle:
-          'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor...',
+          'Every transaction is verified in real time using advanced network intelligence. No passwords, no friction.',
       backColor: AppColors.success900,
     ),
     OnbaordingModel(
       image: ImageResources.onboarding2,
-      subTitle: 'Unleash your creativity with AI toolbox',
-      title:
-          'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor...',
+      title: 'Detect fraud before it happens',
+      subTitle:
+          'Our AI models track spending patterns and flag suspicious activity instantly.',
       backColor: AppColors.error500,
     ),
     OnbaordingModel(
       image: ImageResources.onboarding3,
-      title: 'Enjoy all the benefits with pro subscriptions',
+      title: 'Stay in control',
       subTitle:
-          'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor...',
+          'Approve, block, or trigger extra verification based on real-time trust scores.',
       backColor: AppColors.primary500,
     ),
   ];
@@ -150,6 +157,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                               RoundedButtonLite(
                                 onTap: () {
                                   // context.go('/login');
+                                  _stepPreviousPage();
                                 },
                                 label: 'Back',
                               ),

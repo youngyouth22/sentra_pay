@@ -31,22 +31,22 @@ class OnboadingStepPageWidget extends StatelessWidget {
           child: Stack(
             alignment: Alignment.center,
             children: [
-              Positioned(
-                top: -50,
-                child: ImageFiltered(
-                  imageFilter: ImageFilter.blur(sigmaX: 100, sigmaY: 100),
-                  child: Container(
-                    width: MediaQuery.of(context).size.width * 0.8,
-                    height: MediaQuery.of(context).size.width * 0.8,
-                    decoration: BoxDecoration(
-                      color: backColor.withValues(alpha: 0.5),
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-                ),
-              ),
+              // Positioned(
+              //   top: -50,
+              //   child: ImageFiltered(
+              //     imageFilter: ImageFilter.blur(sigmaX: 100, sigmaY: 100),
+              //     child: Container(
+              //       width: MediaQuery.of(context).size.width * 0.8,
+              //       height: MediaQuery.of(context).size.width * 0.8,
+              //       decoration: BoxDecoration(
+              //         color: backColor.withValues(alpha: 0.5),
+              //         shape: BoxShape.circle,
+              //       ),
+              //     ),
+              //   ),
+              // ),
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: 40.0),
+                padding: const EdgeInsets.symmetric(vertical: 10.0),
                 child: Transform.scale(
                   scale: 1,
                   child: Image.asset(image, fit: BoxFit.contain),

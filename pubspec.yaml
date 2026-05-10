@@ -44,7 +44,7 @@ dependencies:
   google_fonts: ^8.1.0
   shared_preferences: ^2.5.5
   equatable: ^2.0.8
-  sentry_flutter: ^8.14.2
+  # sentry_flutter: ^8.14.2
   smooth_page_indicator: ^2.0.1
   url_launcher: ^6.3.2
   app_links: ^7.0.0
